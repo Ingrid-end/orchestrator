@@ -1,0 +1,45 @@
+<single-spa-router>
+  <!--
+
+    This is the single-spa Layout Definition for your microfrontends.
+    See https://single-spa.js.org/docs/layout-definition/ for more information.
+
+  -->
+
+  <!-- Example layouts you might find helpful:
+
+  <nav>
+    <application name="@org/navbar"></application>
+  </nav>
+  <route path="settings">
+    <application name="@org/settings"></application>
+  </route>
+
+  -->
+
+  <main>
+    <!-- exibi independente da rota (global)-->
+    <application name="@bytebank/navbar"></application>
+
+    <router path="/" exact>
+      <application name="@bytebank/dashboard"></application>
+    </router>
+
+      <!-- caminho estatico  exact=exato - so acessa essa rota quando o caminho for exatamente /account -->
+    <router path="/account" exact>
+      <!-- Chamando o nosso microfrontend -->
+      <application name="@bytebank/account"></application>
+    </router>
+
+    <!--sem o exact vai aceitar outras coisas na url, ex: /transaction/123, vai funcionar -->
+     <router path="/transaction">
+      <application name="@bytebank/transaction"></application>
+    </router>
+
+    <!-- route default = true - rota padrão-->
+    <route default>
+      <application name="@bytebank/not-found"></application>
+    </route>
+
+  </main>
+</single-spa-router>
